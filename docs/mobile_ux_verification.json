@@ -1,0 +1,167 @@
+{
+  "checks": [
+    {
+      "check": "mobile_placeholder_fits",
+      "ok": true,
+      "placeholder": "Tap Start, then type here",
+      "text_w": 188,
+      "avail_w": 296,
+      "input_font": "16px"
+    },
+    {
+      "check": "mobile_input_font_16px_no_ios_zoom",
+      "ok": true,
+      "input_font": "16px"
+    },
+    {
+      "check": "mobile_390_order_stage_sprint_skins_no_overflow",
+      "ok": true,
+      "stage": {
+        "top": 133,
+        "bottom": 378,
+        "left": 10,
+        "right": 380,
+        "height": 245,
+        "width": 370
+      },
+      "sprint": {
+        "top": 388,
+        "bottom": 985,
+        "left": 10,
+        "right": 380,
+        "height": 597,
+        "width": 370
+      },
+      "skins": {
+        "top": 995,
+        "bottom": 1073,
+        "left": 10,
+        "right": 380,
+        "height": 78,
+        "width": 370
+      },
+      "docScrollW": 390,
+      "innerW": 390
+    },
+    {
+      "check": "mobile_tap_start_focuses_input",
+      "ok": true,
+      "running": true,
+      "inputDisabled": false,
+      "activeId": "typeInput"
+    },
+    {
+      "check": "mobile_board_and_typeathon_pledge_card",
+      "ok": true,
+      "rows": 8,
+      "pledge_card": true,
+      "invite_btn": true,
+      "docScrollW": 390
+    },
+    {
+      "check": "mobile_keyboard_open_cat_and_sentence_together_390x500",
+      "ok": true,
+      "viewport": "390x500",
+      "catSvg": {
+        "top": 149,
+        "bottom": 233,
+        "left": 134,
+        "right": 256,
+        "height": 84,
+        "width": 123
+      },
+      "target": {
+        "top": 386,
+        "bottom": 448,
+        "left": 23,
+        "right": 367,
+        "height": 62,
+        "width": 344
+      },
+      "input": {
+        "top": 454,
+        "bottom": 499,
+        "left": 23,
+        "right": 367,
+        "height": 45,
+        "width": 344
+      },
+      "cat_visible": true,
+      "target_visible": true
+    },
+    {
+      "check": "mobile_keyboard_open_cat_and_sentence_together_390x460",
+      "ok": true,
+      "viewport": "390x460",
+      "catSvg": {
+        "top": 149,
+        "bottom": 233,
+        "left": 134,
+        "right": 256,
+        "height": 84,
+        "width": 123
+      },
+      "target": {
+        "top": 386,
+        "bottom": 448,
+        "left": 23,
+        "right": 367,
+        "height": 62,
+        "width": 344
+      },
+      "input": {
+        "top": 454,
+        "bottom": 499,
+        "left": 23,
+        "right": 367,
+        "height": 45,
+        "width": 344
+      },
+      "cat_visible": true,
+      "target_visible": true
+    },
+    {
+      "check": "desktop_1440_arena_grid_intact",
+      "ok": true,
+      "stage": {
+        "top": 167,
+        "bottom": 671,
+        "left": 28,
+        "right": 745,
+        "height": 504,
+        "width": 717
+      },
+      "sprint": {
+        "top": 167,
+        "bottom": 793,
+        "left": 763,
+        "right": 1412,
+        "height": 626,
+        "width": 649
+      },
+      "skins": {
+        "top": 690,
+        "bottom": 792,
+        "left": 28,
+        "right": 745,
+        "height": 102,
+        "width": 717
+      },
+      "catSvg": {
+        "top": 285,
+        "bottom": 614,
+        "left": 147,
+        "right": 627,
+        "height": 328,
+        "width": 480
+      }
+    }
+  ],
+  "screenshots": [
+    "/workspace/tmp/kibble_mobile_check/mobile_390x844_full.png",
+    "/workspace/tmp/kibble_mobile_check/mobile_390x844_board.png",
+    "/workspace/tmp/kibble_mobile_check/mobile_390x500_keyboard_open.png"
+  ],
+  "console_errors": [],
+  "all_ok": true
+}

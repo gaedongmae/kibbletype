@@ -1,0 +1,14 @@
+# Competitor data — never commit raw Kaggle CSVs / images to a public repo
+data/adoption-prediction/
+data/petfinder-pawpularity/
+data/train.csv
+downloads/
+*.jpg
+*.jpeg
+*.png
+!docs/*.png
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/

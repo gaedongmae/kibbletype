@@ -1,0 +1,78 @@
+{
+  "auroc": 0.9991,
+  "pr_auc": 0.9982,
+  "tpr_at_fpr_1pct": 0.9773,
+  "fpr_at_threshold": 0.01,
+  "decision_threshold": 0.487358,
+  "confusion_at_threshold": {
+    "tp": 733,
+    "fp": 15,
+    "tn": 1485,
+    "fn": 17
+  },
+  "per_bot_family_recall_at_threshold": {
+    "A_fixed_period": {
+      "n": 150,
+      "recall": 1.0
+    },
+    "B_jitter_uniform": {
+      "n": 150,
+      "recall": 1.0
+    },
+    "C_paste_or_burst": {
+      "n": 150,
+      "recall": 1.0
+    },
+    "D_replay_constant": {
+      "n": 150,
+      "recall": 0.9933
+    },
+    "E_random_uniform": {
+      "n": 150,
+      "recall": 0.8933
+    }
+  },
+  "human_false_positive_rate_at_threshold": 0.01,
+  "slow_typist_false_positive_rate": 0.0,
+  "fast_typist_false_positive_rate": 0.0489,
+  "human_score_median": 0.0,
+  "bot_score_median": 0.9934,
+  "rule_baseline": {
+    "auroc": 0.9712,
+    "pr_auc": 0.9386
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "train": 1800,
+      "val": 450,
+      "auroc": 0.9999
+    },
+    {
+      "fold": 1,
+      "train": 1800,
+      "val": 450,
+      "auroc": 0.9995
+    },
+    {
+      "fold": 2,
+      "train": 1800,
+      "val": 450,
+      "auroc": 0.9978
+    },
+    {
+      "fold": 3,
+      "train": 1800,
+      "val": 450,
+      "auroc": 0.9999
+    },
+    {
+      "fold": 4,
+      "train": 1800,
+      "val": 450,
+      "auroc": 1.0
+    }
+  ],
+  "validation": "5-fold GroupKFold grouped by simulated typist / bot config (no source spans folds)",
+  "data_source": "SYNTHETIC ONLY (not real human play logs) \u2014 retrain required before submission"
+}

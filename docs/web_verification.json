@@ -1,0 +1,132 @@
+{
+  "checks": [
+    {
+      "check": "page_load_no_errors",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "check": "zero_external_requests",
+      "ok": true,
+      "external": []
+    },
+    {
+      "check": "js_python_feature_parity",
+      "ok": true,
+      "max_feature_diff": 2.456368441983159e-14
+    },
+    {
+      "check": "js_python_score_parity",
+      "ok": true,
+      "max_prob_diff": 6.49405004421455e-06
+    },
+    {
+      "check": "human_sprint_verified",
+      "ok": true,
+      "verdict": "verified",
+      "pBot": 2.676184362756512e-05,
+      "wpm": 55.5,
+      "acc": 0.983,
+      "kibble": 17,
+      "pet": "Daisy"
+    },
+    {
+      "check": "events_contain_only_timing_and_key_class",
+      "ok": true,
+      "fields": [
+        "k",
+        "t"
+      ],
+      "classes": [
+        "backspace",
+        "char",
+        "space"
+      ]
+    },
+    {
+      "check": "receipt_png_download",
+      "ok": true,
+      "filename": "kibbletype_receipt_KT-20261223-0101.png"
+    },
+    {
+      "check": "bot_profiles_blocked",
+      "ok": true,
+      "bot_results": {
+        "mechanical": {
+          "verdict": "suspicious",
+          "pBot": 0.9999,
+          "kibble": 0,
+          "keys": 57,
+          "pastes": 0
+        },
+        "jitter": {
+          "verdict": "suspicious",
+          "pBot": 0.9989,
+          "kibble": 0,
+          "keys": 65,
+          "pastes": 0
+        },
+        "paste": {
+          "verdict": "suspicious",
+          "pBot": 1.0,
+          "kibble": 0,
+          "keys": 3,
+          "pastes": 1
+        }
+      }
+    },
+    {
+      "check": "board_rendered",
+      "ok": true,
+      "board": {
+        "rows": 8,
+        "pot": "RM 30.00",
+        "allocs": [
+          "+ RM 7.50",
+          "+ RM 7.50",
+          "+ RM 7.50",
+          "+ RM 7.50",
+          "\u2014",
+          "\u2014",
+          "\u2014",
+          "\u2014"
+        ],
+        "metrics": [
+          "48",
+          "14",
+          "657",
+          "RM 9.60",
+          "RM 20.40",
+          "$0.00"
+        ],
+        "chartRects": 12
+      }
+    },
+    {
+      "check": "cap_slider_recalculates",
+      "ok": true,
+      "pot": "RM 60.00"
+    }
+  ],
+  "screenshots": [
+    "/workspace/downloads/kibbletype_mvp_1_arena.png",
+    "/workspace/downloads/kibbletype_mvp_2_receipt_verified.png",
+    "/workspace/downloads/kibbletype_mvp_3_bot_blocked.png",
+    "/workspace/downloads/kibbletype_mvp_4_board_sponsor.png",
+    "/workspace/downloads/kibbletype_mvp_5_mobile_arena.png"
+  ],
+  "model_bytes": 5525,
+  "requests": [
+    "http://127.0.0.1:8765/css/app.css",
+    "http://127.0.0.1:8765/data/pets_real.json",
+    "http://127.0.0.1:8765/index.html",
+    "http://127.0.0.1:8765/js/app.js",
+    "http://127.0.0.1:8765/js/cat.js",
+    "http://127.0.0.1:8765/js/liveness.js",
+    "http://127.0.0.1:8765/js/m1_risk.js",
+    "http://127.0.0.1:8765/models/m2_bot_model.json",
+    "http://127.0.0.1:8765/models/risk_model.json"
+  ],
+  "console_errors": [],
+  "all_ok": true
+}

@@ -1,0 +1,660 @@
+{
+  "generated_at": "2026-12-23T13:57:50Z",
+  "data_file": "m1_synthetic_train_demo.csv",
+  "data_kind": "synthetic_selftest",
+  "rows": 3000,
+  "rescuers": 688,
+  "n_features": 67,
+  "validation": "StratifiedGroupKFold(n_splits=5, groups=RescuerID, numpy grouped-stratified split)",
+  "model_class": "numpy L2 logistic discrete-time hazard (fallback)",
+  "leakage_check": {
+    "uses_petid": false,
+    "uses_rescuerid_as_feature": false,
+    "uses_name_text": false,
+    "uses_description_text": false,
+    "uses_adoption_speed_as_feature": false
+  },
+  "group_check": {
+    "group_column": "RescuerID",
+    "n_groups": 688,
+    "n_folds": 5,
+    "rescuer_overlap_between_train_and_val": 0,
+    "fold_sizes": [
+      624,
+      631,
+      562,
+      588,
+      595
+    ],
+    "fold_long_stay_rates": [
+      0.1635,
+      0.1553,
+      0.1637,
+      0.1871,
+      0.163
+    ],
+    "split_strategy": "numpy grouped-stratified split (rescuer-stratified assignment, no group overlap)"
+  },
+  "overall_oof": {
+    "n": 3000,
+    "long_stay_rate": 0.1663,
+    "auroc_100d": 0.7258,
+    "pr_auc_100d": 0.351,
+    "brier_100d": 0.1256,
+    "ece_100d": 0.0125,
+    "qwk_speed": 0.4142,
+    "top10pct_precision_long_stay": 0.43,
+    "top10pct_recall_long_stay": 0.2585,
+    "expected_days_mae": 33.88
+  },
+  "baselines": {
+    "majority_survival_prior": {
+      "auroc_100d": 0.4815,
+      "brier_100d": 0.1387,
+      "top10pct_precision_long_stay": 0.1567
+    },
+    "species_plus_age_logistic": {
+      "auroc_100d": 0.6784,
+      "pr_auc_100d": 0.3159,
+      "brier_100d": 0.1303,
+      "ece_100d": 0.019
+    }
+  },
+  "error_slices": {
+    "dog": {
+      "n": 1373,
+      "long_stay_rate": 0.2032,
+      "auroc_100d": 0.6893,
+      "pred_mean_risk": 0.2037
+    },
+    "cat": {
+      "n": 1627,
+      "long_stay_rate": 0.1352,
+      "auroc_100d": 0.7449,
+      "pred_mean_risk": 0.1338
+    },
+    "age_0_3m": {
+      "n": 549,
+      "long_stay_rate": 0.0765,
+      "auroc_100d": 0.6597,
+      "pred_mean_risk": 0.0583
+    },
+    "age_4_23m": {
+      "n": 1955,
+      "long_stay_rate": 0.1524,
+      "auroc_100d": 0.71,
+      "pred_mean_risk": 0.1729
+    },
+    "age_24m_plus": {
+      "n": 496,
+      "long_stay_rate": 0.3206,
+      "auroc_100d": 0.6513,
+      "pred_mean_risk": 0.2568
+    }
+  },
+  "fairness": {
+    "definition": "OOF predictions. top-10% flagged by M1 risk (threshold = 90th percentile). selection_rate = share of the group flagged; recall = share of that group's long-stay pets flagged; calibration_gap = mean predicted risk minus actual long-stay rate.",
+    "top10pct_threshold": 0.3617,
+    "by_species": {
+      "dog": {
+        "n": 1373,
+        "long_stay_rate": 0.2032,
+        "selection_rate_at_top10pct": 0.1522,
+        "long_stay_recall_at_top10pct": 0.3082,
+        "pred_mean_risk": 0.2037,
+        "calibration_gap": 0.0005,
+        "auroc_100d": 0.6893
+      },
+      "cat": {
+        "n": 1627,
+        "long_stay_rate": 0.1352,
+        "selection_rate_at_top10pct": 0.0559,
+        "long_stay_recall_at_top10pct": 0.1955,
+        "pred_mean_risk": 0.1338,
+        "calibration_gap": -0.0014,
+        "auroc_100d": 0.7449
+      }
+    },
+    "by_age_bucket": {
+      "age_0_3m": {
+        "n": 549,
+        "long_stay_rate": 0.0765,
+        "selection_rate_at_top10pct": 0.0055,
+        "long_stay_recall_at_top10pct": 0.0238,
+        "pred_mean_risk": 0.0583,
+        "calibration_gap": -0.0182,
+        "auroc_100d": 0.6597
+      },
+      "age_4_23m": {
+        "n": 1955,
+        "long_stay_rate": 0.1524,
+        "selection_rate_at_top10pct": 0.0967,
+        "long_stay_recall_at_top10pct": 0.255,
+        "pred_mean_risk": 0.1729,
+        "calibration_gap": 0.0204,
+        "auroc_100d": 0.71
+      },
+      "age_24m_plus": {
+        "n": 496,
+        "long_stay_rate": 0.3206,
+        "selection_rate_at_top10pct": 0.2177,
+        "long_stay_recall_at_top10pct": 0.327,
+        "pred_mean_risk": 0.2568,
+        "calibration_gap": -0.0637,
+        "auroc_100d": 0.6513
+      }
+    },
+    "by_state_top5_by_count": {
+      "state_41337": {
+        "n": 236,
+        "long_stay_rate": 0.1525,
+        "selection_rate_at_top10pct": 0.0932,
+        "long_stay_recall_at_top10pct": 0.25,
+        "pred_mean_risk": 0.156,
+        "calibration_gap": 0.0035,
+        "auroc_100d": 0.7049
+      },
+      "state_41331": {
+        "n": 230,
+        "long_stay_rate": 0.1783,
+        "selection_rate_at_top10pct": 0.1174,
+        "long_stay_recall_at_top10pct": 0.2927,
+        "pred_mean_risk": 0.1727,
+        "calibration_gap": -0.0056,
+        "auroc_100d": 0.7564
+      },
+      "state_41326": {
+        "n": 226,
+        "long_stay_rate": 0.1416,
+        "selection_rate_at_top10pct": 0.0664,
+        "long_stay_recall_at_top10pct": 0.3438,
+        "pred_mean_risk": 0.1366,
+        "calibration_gap": -0.005,
+        "auroc_100d": 0.8399
+      },
+      "state_41334": {
+        "n": 225,
+        "long_stay_rate": 0.1644,
+        "selection_rate_at_top10pct": 0.08,
+        "long_stay_recall_at_top10pct": 0.1351,
+        "pred_mean_risk": 0.16,
+        "calibration_gap": -0.0044,
+        "auroc_100d": 0.7437
+      },
+      "state_41328": {
+        "n": 224,
+        "long_stay_rate": 0.1741,
+        "selection_rate_at_top10pct": 0.125,
+        "long_stay_recall_at_top10pct": 0.2308,
+        "pred_mean_risk": 0.1772,
+        "calibration_gap": 0.0031,
+        "auroc_100d": 0.6891
+      }
+    },
+    "species_parity": {
+      "selection_rate_ratio_dog_over_cat": 2.723,
+      "recall_gap_dog_minus_cat": 0.1127,
+      "calibration_gap_diff_dog_minus_cat": 0.0019,
+      "auroc_gap_dog_minus_cat": -0.0556
+    },
+    "note": "Descriptive parity audit only \u2014 slices are observational, not causal; 2019 data may drift for 2026/2027 live use."
+  },
+  "top_features": {
+    "note": "Average marginal effect on predicted P(100d+ long stay) when the feature increases by 1 SD (z-scored logistic hazard chain). Positive = higher value lowers adoption hazard and pushes toward longer stay. Descriptive, not causal.",
+    "overall_top15": [
+      {
+        "feature": "age_log",
+        "delta_risk_pp": 8.876,
+        "weights_by_interval": [
+          -0.528,
+          -0.3853,
+          -0.4306,
+          -0.4609
+        ],
+        "direction": "higher -> longer stay"
+      },
+      {
+        "feature": "pure_breed",
+        "delta_risk_pp": -5.049,
+        "weights_by_interval": [
+          0.5809,
+          0.3176,
+          0.299,
+          0.3129
+        ],
+        "direction": "higher -> shorter stay"
+      },
+      {
+        "feature": "log_desc_words",
+        "delta_risk_pp": -3.875,
+        "weights_by_interval": [
+          0.3104,
+          0.0652,
+          0.5074,
+          0.0857
+        ],
+        "direction": "higher -> shorter stay"
+      },
+      {
+        "feature": "desc_missing",
+        "delta_risk_pp": 3.54,
+        "weights_by_interval": [
+          0.0236,
+          -0.2114,
+          -0.0049,
+          -0.3234
+        ],
+        "direction": "higher -> longer stay"
+      },
+      {
+        "feature": "type_cat",
+        "delta_risk_pp": -3.307,
+        "weights_by_interval": [
+          0.4212,
+          0.2123,
+          0.1765,
+          0.1958
+        ],
+        "direction": "higher -> shorter stay"
+      },
+      {
+        "feature": "log_photo",
+        "delta_risk_pp": -3.19,
+        "weights_by_interval": [
+          0.259,
+          0.3258,
+          0.0689,
+          0.2282
+        ],
+        "direction": "higher -> shorter stay"
+      },
+      {
+        "feature": "vaccinated_yes",
+        "delta_risk_pp": -2.81,
+        "weights_by_interval": [
+          0.255,
+          0.2129,
+          0.0608,
+          0.2174
+        ],
+        "direction": "higher -> shorter stay"
+      },
+      {
+        "feature": "log_desc_len",
+        "delta_risk_pp": 2.726,
+        "weights_by_interval": [
+          -0.0818,
+          0.1095,
+          -0.2494,
+          -0.1636
+        ],
+        "direction": "higher -> longer stay"
+      },
+      {
+        "feature": "sterilized_yes",
+        "delta_risk_pp": -2.47,
+        "weights_by_interval": [
+          0.4947,
+          0.3143,
+          0.1298,
+          0.0804
+        ],
+        "direction": "higher -> shorter stay"
+      },
+      {
+        "feature": "fee_positive",
+        "delta_risk_pp": 2.422,
+        "weights_by_interval": [
+          -0.3517,
+          -0.2649,
+          -0.226,
+          -0.0324
+        ],
+        "direction": "higher -> longer stay"
+      },
+      {
+        "feature": "quantity",
+        "delta_risk_pp": 1.887,
+        "weights_by_interval": [
+          -0.0856,
+          -0.1642,
+          -0.189,
+          -0.0398
+        ],
+        "direction": "higher -> longer stay"
+      },
+      {
+        "feature": "has_name",
+        "delta_risk_pp": -1.591,
+        "weights_by_interval": [
+          0.1288,
+          -0.0124,
+          0.0128,
+          0.1666
+        ],
+        "direction": "higher -> shorter stay"
+      },
+      {
+        "feature": "photo_amt",
+        "delta_risk_pp": 1.556,
+        "weights_by_interval": [
+          -0.0127,
+          -0.0489,
+          0.0222,
+          -0.1715
+        ],
+        "direction": "higher -> longer stay"
+      },
+      {
+        "feature": "Breed1=25",
+        "delta_risk_pp": -1.234,
+        "weights_by_interval": [
+          0.0638,
+          -0.0083,
+          0.0147,
+          0.1279
+        ],
+        "direction": "higher -> shorter stay"
+      },
+      {
+        "feature": "State=41326",
+        "delta_risk_pp": -0.929,
+        "weights_by_interval": [
+          -0.1326,
+          0.0785,
+          0.0639,
+          0.0532
+        ],
+        "direction": "higher -> shorter stay"
+      }
+    ],
+    "by_interval_top10": {
+      "0-1d": [
+        {
+          "feature": "pure_breed",
+          "weight": 0.5809,
+          "direction": "higher adoption hazard"
+        },
+        {
+          "feature": "age_log",
+          "weight": -0.528,
+          "direction": "lower adoption hazard"
+        },
+        {
+          "feature": "sterilized_yes",
+          "weight": 0.4947,
+          "direction": "higher adoption hazard"
+        },
+        {
+          "feature": "type_cat",
+          "weight": 0.4212,
+          "direction": "higher adoption hazard"
+        },
+        {
+          "feature": "fee_positive",
+          "weight": -0.3517,
+          "direction": "lower adoption hazard"
+        },
+        {
+          "feature": "log_desc_words",
+          "weight": 0.3104,
+          "direction": "higher adoption hazard"
+        },
+        {
+          "feature": "log_photo",
+          "weight": 0.259,
+          "direction": "higher adoption hazard"
+        },
+        {
+          "feature": "vaccinated_yes",
+          "weight": 0.255,
+          "direction": "higher adoption hazard"
+        },
+        {
+          "feature": "State=41335",
+          "weight": -0.194,
+          "direction": "lower adoption hazard"
+        },
+        {
+          "feature": "health_healthy",
+          "weight": 0.1929,
+          "direction": "higher adoption hazard"
+        }
+      ],
+      "1-7d": [
+        {
+          "feature": "age_log",
+          "weight": -0.3853,
+          "direction": "lower adoption hazard"
+        },
+        {
+          "feature": "log_photo",
+          "weight": 0.3258,
+          "direction": "higher adoption hazard"
+        },
+        {
+          "feature": "pure_breed",
+          "weight": 0.3176,
+          "direction": "higher adoption hazard"
+        },
+        {
+          "feature": "sterilized_yes",
+          "weight": 0.3143,
+          "direction": "higher adoption hazard"
+        },
+        {
+          "feature": "fee_positive",
+          "weight": -0.2649,
+          "direction": "lower adoption hazard"
+        },
+        {
+          "feature": "vaccinated_yes",
+          "weight": 0.2129,
+          "direction": "higher adoption hazard"
+        },
+        {
+          "feature": "type_cat",
+          "weight": 0.2123,
+          "direction": "higher adoption hazard"
+        },
+        {
+          "feature": "desc_missing",
+          "weight": -0.2114,
+          "direction": "lower adoption hazard"
+        },
+        {
+          "feature": "quantity",
+          "weight": -0.1642,
+          "direction": "lower adoption hazard"
+        },
+        {
+          "feature": "State=41327",
+          "weight": -0.157,
+          "direction": "lower adoption hazard"
+        }
+      ],
+      "7-30d": [
+        {
+          "feature": "log_desc_words",
+          "weight": 0.5074,
+          "direction": "higher adoption hazard"
+        },
+        {
+          "feature": "age_log",
+          "weight": -0.4306,
+          "direction": "lower adoption hazard"
+        },
+        {
+          "feature": "pure_breed",
+          "weight": 0.299,
+          "direction": "higher adoption hazard"
+        },
+        {
+          "feature": "log_desc_len",
+          "weight": -0.2494,
+          "direction": "lower adoption hazard"
+        },
+        {
+          "feature": "fee_positive",
+          "weight": -0.226,
+          "direction": "lower adoption hazard"
+        },
+        {
+          "feature": "quantity",
+          "weight": -0.189,
+          "direction": "lower adoption hazard"
+        },
+        {
+          "feature": "type_cat",
+          "weight": 0.1765,
+          "direction": "higher adoption hazard"
+        },
+        {
+          "feature": "sterilized_yes",
+          "weight": 0.1298,
+          "direction": "higher adoption hazard"
+        },
+        {
+          "feature": "Breed1=21",
+          "weight": -0.1025,
+          "direction": "lower adoption hazard"
+        },
+        {
+          "feature": "State=41333",
+          "weight": -0.0754,
+          "direction": "lower adoption hazard"
+        }
+      ],
+      "30-90d": [
+        {
+          "feature": "age_log",
+          "weight": -0.4609,
+          "direction": "lower adoption hazard"
+        },
+        {
+          "feature": "desc_missing",
+          "weight": -0.3234,
+          "direction": "lower adoption hazard"
+        },
+        {
+          "feature": "pure_breed",
+          "weight": 0.3129,
+          "direction": "higher adoption hazard"
+        },
+        {
+          "feature": "log_photo",
+          "weight": 0.2282,
+          "direction": "higher adoption hazard"
+        },
+        {
+          "feature": "vaccinated_yes",
+          "weight": 0.2174,
+          "direction": "higher adoption hazard"
+        },
+        {
+          "feature": "type_cat",
+          "weight": 0.1958,
+          "direction": "higher adoption hazard"
+        },
+        {
+          "feature": "photo_amt",
+          "weight": -0.1715,
+          "direction": "lower adoption hazard"
+        },
+        {
+          "feature": "has_name",
+          "weight": 0.1666,
+          "direction": "higher adoption hazard"
+        },
+        {
+          "feature": "log_desc_len",
+          "weight": -0.1636,
+          "direction": "lower adoption hazard"
+        },
+        {
+          "feature": "Breed1=25",
+          "weight": 0.1279,
+          "direction": "higher adoption hazard"
+        }
+      ]
+    }
+  },
+  "folds": [
+    {
+      "n": 624,
+      "long_stay_rate": 0.1635,
+      "auroc_100d": 0.7369,
+      "pr_auc_100d": 0.4268,
+      "brier_100d": 0.1189,
+      "ece_100d": 0.0346,
+      "qwk_speed": 0.4529,
+      "top10pct_precision_long_stay": 0.5238,
+      "top10pct_recall_long_stay": 0.3235,
+      "expected_days_mae": 33.12,
+      "fold": 0
+    },
+    {
+      "n": 631,
+      "long_stay_rate": 0.1553,
+      "auroc_100d": 0.7076,
+      "pr_auc_100d": 0.2872,
+      "brier_100d": 0.1249,
+      "ece_100d": 0.0327,
+      "qwk_speed": 0.3953,
+      "top10pct_precision_long_stay": 0.375,
+      "top10pct_recall_long_stay": 0.2449,
+      "expected_days_mae": 34.33,
+      "fold": 1
+    },
+    {
+      "n": 562,
+      "long_stay_rate": 0.1637,
+      "auroc_100d": 0.7022,
+      "pr_auc_100d": 0.3103,
+      "brier_100d": 0.1281,
+      "ece_100d": 0.0425,
+      "qwk_speed": 0.4054,
+      "top10pct_precision_long_stay": 0.3158,
+      "top10pct_recall_long_stay": 0.1957,
+      "expected_days_mae": 33.46,
+      "fold": 2
+    },
+    {
+      "n": 588,
+      "long_stay_rate": 0.1871,
+      "auroc_100d": 0.7102,
+      "pr_auc_100d": 0.3828,
+      "brier_100d": 0.1386,
+      "ece_100d": 0.0417,
+      "qwk_speed": 0.3719,
+      "top10pct_precision_long_stay": 0.4407,
+      "top10pct_recall_long_stay": 0.2364,
+      "expected_days_mae": 35.53,
+      "fold": 3
+    },
+    {
+      "n": 595,
+      "long_stay_rate": 0.163,
+      "auroc_100d": 0.7763,
+      "pr_auc_100d": 0.3886,
+      "brier_100d": 0.118,
+      "ece_100d": 0.0321,
+      "qwk_speed": 0.4446,
+      "top10pct_precision_long_stay": 0.45,
+      "top10pct_recall_long_stay": 0.2784,
+      "expected_days_mae": 32.95,
+      "fold": 4
+    }
+  ],
+  "assumptions": {
+    "daily_cost_rm": 4.0,
+    "tail_days_cap": 180,
+    "speed_class_thresholds_days": [
+      24.82,
+      38.77,
+      52.75,
+      65.07
+    ],
+    "speed_class_note": "AdoptionSpeed class cut-points are quantile-matched on training-fold expected days to the training class shares (rank-preserving calibration)."
+  }
+}

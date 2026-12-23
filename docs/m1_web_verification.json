@@ -1,0 +1,88 @@
+{
+  "checks": [
+    {
+      "check": "page_load_zero_errors_zero_external",
+      "ok": true,
+      "errors": [],
+      "external": []
+    },
+    {
+      "check": "m1_real_model_loaded",
+      "ok": true,
+      "version": "1.0.0-real",
+      "rows": 14993,
+      "rescuers": 5595,
+      "bytes": 30055
+    },
+    {
+      "check": "eight_real_profiles_scored_in_browser",
+      "ok": true,
+      "names": [
+        "Daisy",
+        "Blacky",
+        "Mew",
+        "Angel",
+        "Joey",
+        "Maya",
+        "Tinka",
+        "Troy"
+      ],
+      "riskSource": [
+        "browser",
+        "browser",
+        "browser",
+        "browser",
+        "browser",
+        "browser",
+        "browser",
+        "browser"
+      ]
+    },
+    {
+      "check": "js_python_m1_parity",
+      "ok": true,
+      "max_risk_diff": 2.220446049250313e-16,
+      "max_wait_diff": 2.842170943040401e-14,
+      "max_budget_diff": 1.1368683772161603e-13
+    },
+    {
+      "check": "board_ranked_by_browser_m1_with_real_metrics",
+      "ok": true,
+      "rows": [
+        "Daisy",
+        "Blacky",
+        "Mew",
+        "Angel",
+        "Joey",
+        "Maya",
+        "Tinka",
+        "Troy"
+      ],
+      "risks": [
+        "0.94",
+        "0.91",
+        "0.79",
+        "0.77",
+        "0.55",
+        "0.55",
+        "0.30",
+        "0.30"
+      ],
+      "m1Meta": "M1 in-browser inference \u00b7 models/risk_model.json 29.4 KB \u00b7 trained on 14,993 PetFinder.my rows (5,595 rescuers, 5-fold RescuerID-grouped OOF): AUROC 0.7226 \u00b7 PR-AUC 0.4883 \u00b7 Brier 0.1767 \u00b7 ECE 0.0122 \u00b7 top-10% long-stay precision 0.604 vs 0.2799 base \u00b7 QWK 0.3352"
+    },
+    {
+      "check": "honest_real_vs_simulated_badges",
+      "ok": true,
+      "headPills": [
+        "M1 real \u00b7 14,993 rows",
+        "Sponsors & receipts \u00b7 simulated",
+        "$0 host \u00b7 in-browser ML"
+      ],
+      "boardPill": "M1 \u00b7 real model",
+      "sponsorPill": "Test mode",
+      "pledgePill": "Simulated"
+    }
+  ],
+  "console_errors": [],
+  "all_ok": true
+}
