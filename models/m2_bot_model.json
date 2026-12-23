@@ -1,0 +1,228 @@
+{
+  "model": "kibbletype-m2-typing-liveness",
+  "version": "1.0.0-mvp-synthetic",
+  "created_at": "2026-12-23T13:17:23Z",
+  "type": "logistic_regression_l2",
+  "link": "sigmoid(bias + sum_i weight_i * (x_i - mean_i) / scale_i)",
+  "score_meaning": "p_bot = probability the session was produced by an automated typer",
+  "bias": -7.004582,
+  "features": [
+    {
+      "name": "log_n_keys",
+      "mean": 4.04486,
+      "scale": 0.637067,
+      "weight": 0.525604
+    },
+    {
+      "name": "log_mean_iki",
+      "mean": 5.088971,
+      "scale": 0.49634,
+      "weight": 0.626336
+    },
+    {
+      "name": "log_std_iki",
+      "mean": 3.924809,
+      "scale": 1.573467,
+      "weight": -3.91874
+    },
+    {
+      "name": "cv_iki",
+      "mean": 0.540046,
+      "scale": 0.452683,
+      "weight": -0.811236
+    },
+    {
+      "name": "iqr_ratio",
+      "mean": 0.353122,
+      "scale": 0.214708,
+      "weight": 2.417838
+    },
+    {
+      "name": "p95_p50_ratio",
+      "mean": 1.868371,
+      "scale": 0.861186,
+      "weight": -1.908751
+    },
+    {
+      "name": "p5_p50_ratio",
+      "mean": 0.685521,
+      "scale": 0.177218,
+      "weight": -0.932807
+    },
+    {
+      "name": "skew_log_iki",
+      "mean": 0.817039,
+      "scale": 1.239237,
+      "weight": -2.091682
+    },
+    {
+      "name": "autocorr_lag1",
+      "mean": -0.033123,
+      "scale": 0.210359,
+      "weight": -0.649185
+    },
+    {
+      "name": "frac_pause",
+      "mean": 0.017238,
+      "scale": 0.021211,
+      "weight": -0.860071
+    },
+    {
+      "name": "frac_fast",
+      "mean": 0.03235,
+      "scale": 0.154058,
+      "weight": 2.404802
+    },
+    {
+      "name": "log_min_iki",
+      "mean": 4.327458,
+      "scale": 0.682764,
+      "weight": 0.181332
+    },
+    {
+      "name": "space_ratio",
+      "mean": 1.426885,
+      "scale": 0.525378,
+      "weight": -3.761935
+    },
+    {
+      "name": "backspace_rate",
+      "mean": 0.015736,
+      "scale": 0.020372,
+      "weight": -1.0093
+    },
+    {
+      "name": "frac_char",
+      "mean": 0.853691,
+      "scale": 0.033569,
+      "weight": 0.122682
+    },
+    {
+      "name": "rhythm_entropy",
+      "mean": 0.411773,
+      "scale": 0.222185,
+      "weight": -2.459682
+    },
+    {
+      "name": "local_cv",
+      "mean": 0.340483,
+      "scale": 0.209149,
+      "weight": 0.096051
+    },
+    {
+      "name": "trend_corr",
+      "mean": -0.002169,
+      "scale": 0.120849,
+      "weight": -0.046849
+    },
+    {
+      "name": "paste_flag",
+      "mean": 0.033333,
+      "scale": 0.179505,
+      "weight": 1.393584
+    },
+    {
+      "name": "blur_flag",
+      "mean": 0.069333,
+      "scale": 0.25402,
+      "weight": -0.008207
+    }
+  ],
+  "decision_threshold": 0.487358,
+  "threshold_policy": "Flag as Suspicious when p_bot >= decision_threshold. The threshold is the OOF operating point where synthetic-human false positives stay at or below 1% (safety-first: a suspicious session is retried, never shrunk without notice).",
+  "min_events_for_verdict": 10,
+  "metrics": {
+    "auroc": 0.9991,
+    "pr_auc": 0.9982,
+    "tpr_at_fpr_1pct": 0.9773,
+    "fpr_at_threshold": 0.01,
+    "decision_threshold": 0.487358,
+    "confusion_at_threshold": {
+      "tp": 733,
+      "fp": 15,
+      "tn": 1485,
+      "fn": 17
+    },
+    "per_bot_family_recall_at_threshold": {
+      "A_fixed_period": {
+        "n": 150,
+        "recall": 1.0
+      },
+      "B_jitter_uniform": {
+        "n": 150,
+        "recall": 1.0
+      },
+      "C_paste_or_burst": {
+        "n": 150,
+        "recall": 1.0
+      },
+      "D_replay_constant": {
+        "n": 150,
+        "recall": 0.9933
+      },
+      "E_random_uniform": {
+        "n": 150,
+        "recall": 0.8933
+      }
+    },
+    "human_false_positive_rate_at_threshold": 0.01,
+    "slow_typist_false_positive_rate": 0.0,
+    "fast_typist_false_positive_rate": 0.0489,
+    "human_score_median": 0.0,
+    "bot_score_median": 0.9934,
+    "rule_baseline": {
+      "auroc": 0.9712,
+      "pr_auc": 0.9386
+    },
+    "folds": [
+      {
+        "fold": 0,
+        "train": 1800,
+        "val": 450,
+        "auroc": 0.9999
+      },
+      {
+        "fold": 1,
+        "train": 1800,
+        "val": 450,
+        "auroc": 0.9995
+      },
+      {
+        "fold": 2,
+        "train": 1800,
+        "val": 450,
+        "auroc": 0.9978
+      },
+      {
+        "fold": 3,
+        "train": 1800,
+        "val": 450,
+        "auroc": 0.9999
+      },
+      {
+        "fold": 4,
+        "train": 1800,
+        "val": 450,
+        "auroc": 1.0
+      }
+    ],
+    "validation": "5-fold GroupKFold grouped by simulated typist / bot config (no source spans folds)",
+    "data_source": "SYNTHETIC ONLY (not real human play logs) \u2014 retrain required before submission"
+  },
+  "training_data": {
+    "human_sessions": 1500,
+    "bot_sessions": 750,
+    "simulated_typists": 60,
+    "bot_configs": 30,
+    "bot_families": [
+      "A_fixed_period",
+      "B_jitter_uniform",
+      "C_paste_or_burst",
+      "D_replay_constant",
+      "E_random_uniform"
+    ],
+    "source": "synthetic (numpy Generator seed=20261223)",
+    "honest_limitation": "Synthetic data validates the pipeline only. Real players (including children, disabled typists and mobile thumb typists) produce rhythms our generator does not model. Retrain on consented play-test logs before submission; keep the round threshold conservative."
+  },
+  "privacy": "Keystroke CONTENT is never stored or transmitted. Features use only inter-key timing and key classes (char / space / backspace / enter / other)."
+}
